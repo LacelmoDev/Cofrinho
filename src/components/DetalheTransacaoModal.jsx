@@ -60,6 +60,7 @@ export default function DetalheTransacaoModal({ t, aoFechar, aoMensagem }) {
         <div className="space-y-4">
           <p className="break-words text-sm text-textosec dark:text-textosec-dark">
             Vais apagar {formatarMoeda(t.valor)} de "{t.categoria}". Esta acção não pode ser desfeita.
+            {t.metaId && ' Este valor faz parte de uma meta de poupança: a meta vai perder estes ' + formatarMoeda(t.valor) + '.'}
           </p>
           <div className="flex flex-wrap gap-2">
             <motion.button whileTap={{ scale: 0.97 }} onClick={confirmarApagar} className="min-h-[44px] flex-1 rounded-2xl bg-red-600 px-5 font-semibold text-white">Apagar</motion.button>
@@ -74,7 +75,7 @@ export default function DetalheTransacaoModal({ t, aoFechar, aoMensagem }) {
           </label>
           <label className="block">
             <span className="mb-1 block text-sm font-medium">Categoria</span>
-            <select className="campo" value={categoria} onChange={(e) => setCategoria(e.target.value)}>
+            <select className="campo" value={categoria} disabled={!!t.metaId} onChange={(e) => setCategoria(e.target.value)}>
               {opcoes.map((c) => <option key={c.id} value={c.nome}>{c.nome}</option>)}
             </select>
           </label>
@@ -95,6 +96,7 @@ export default function DetalheTransacaoModal({ t, aoFechar, aoMensagem }) {
           </p>
           <Linha rotulo="Tipo">{receita ? 'Receita' : termos.gasto}</Linha>
           <Linha rotulo="Categoria">{t.categoria}</Linha>
+          {t.metaId && <Linha rotulo="Meta">Depósito numa meta de poupança</Linha>}
           <Linha rotulo="Data">{formatarData(t.data)}</Linha>
           <Linha rotulo="Modo">{Termos[t.modo]?.rotulo || t.modo}</Linha>
           <Linha rotulo="Descrição">{t.descricao || '—'}</Linha>
